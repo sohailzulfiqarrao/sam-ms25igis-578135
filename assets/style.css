@@ -410,3 +410,6 @@ html:not(.js) #hud-body { display: none; }
 /* SAM pages have no scroll script, so the header keeps its background at all times */
 .site-header { background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
 .site-header .tools .btn { white-space: nowrap; padding: 8px 14px; font-size: 14px; }
+.section-head .cta { margin-top: 18px; }
+.metrics dt { white-space: nowrap; }
+@media (max-width: 480px) { .site-header .brand-text strong { font-size: 12.5px; white-space: normal; } .site-header .tools .btn { padding: 6px 10px; font-size: 12.5px; } .site-header .bar { gap: 8px; } }

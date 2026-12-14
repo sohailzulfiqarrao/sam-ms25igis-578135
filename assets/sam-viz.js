@@ -144,11 +144,107 @@
     return { canvas: canvas, resize: function () { v = fit(canvas); layout = panels(); background(); }, draw: draw, still: 4 };
   }
 
+  var P = window.SAM_PROJECT;                         // sam-project.js: yearly spots and the 18 composites
+  function setTag(tag, label) { if (tag && tag.textContent !== label) { tag.textContent = label; } }
+  var MONO = 'ui-monospace, Consolas, monospace';
+
+  /* ---------- 3. hot and cold spots year by year, then the ones that persist ---------- */
+  function yearBySpot(canvas, tag) {
+    var v, years = P.years, STEP = 1.2, HOLD = 4;
+    var list = P.cells.map(function (c) {
+      var s = c[2], present = s.length - (s.split('0').length - 1);
+      return { x: c[0], y: c[1], s: s, hot: (s.split('2').length - 1) / present >= 0.75, cold: (s.split('3').length - 1) / present >= 0.75 };
+    });
+    var counts = years.map(function (_, i) {
+      return [list.filter(function (c) { return c.s.charAt(i) === '2'; }).length, list.filter(function (c) { return c.s.charAt(i) === '3'; }).length];
+    });
+    var keptHot = list.filter(function (c) { return c.hot; }).length, keptCold = list.filter(function (c) { return c.cold; }).length;
+    function draw(t) {
+      var ctx = v.ctx, cycle = t % (years.length * STEP + HOLD), end = cycle >= years.length * STEP;
+      var k = end ? years.length - 1 : Math.floor(cycle / STEP);
+      var s = Math.min((v.w - 28) / P.w, (v.h - 62) / P.h), mx = (v.w - s * P.w) / 2, my = 10 + (v.h - 62 - s * P.h) / 2;
+      ctx.clearRect(0, 0, v.w, v.h);
+      list.forEach(function (c) {
+        var code = c.s.charAt(k), colour;
+        if (end) { colour = c.hot ? '#ff5964' : c.cold ? '#3b9bff' : '#22304c'; }
+        else if (code === '0') { return; }
+        else { colour = code === '2' ? '#c32f3b' : code === '3' ? '#2166ac' : '#2b3a57'; }
+        ctx.fillStyle = colour;
+        ctx.fillRect(mx + c.x * s, my + (P.h - 1 - c.y) * s, s * 0.92, s * 0.92);
+      });
+      var left = 18, width = v.w - 36, step = width / (years.length - 1), y = v.h - 30;
+      ctx.strokeStyle = 'rgba(143,163,194,.4)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(left + width, y); ctx.stroke();
+      ctx.font = '10px ' + MONO; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      years.forEach(function (yr, i) {
+        var on = end || i === k;
+        ctx.fillStyle = on ? '#67e8f9' : '#3b4a6b';
+        ctx.beginPath(); ctx.arc(left + i * step, y, on && !end ? 5 : 3.5, 0, 2 * Math.PI); ctx.fill();
+        ctx.fillStyle = on && !end ? '#e6f7ff' : '#8fa3c2';
+        ctx.fillText("’" + String(yr).slice(2), left + i * step, y + 18);
+      });
+      ctx.textAlign = 'left';
+      setTag(tag, end ? '≥75% of years: ' + keptHot + ' hot · ' + keptCold + ' cold'
+        : 'May–June ' + years[k] + ': ' + counts[k][0] + ' hot · ' + counts[k][1] + ' cold');
+    }
+    return { canvas: canvas, resize: function () { v = fit(canvas); }, draw: draw, still: years.length * STEP + 1 };
+  }
+
+  /* ---------- 4. the 18 composites: built-up minus cropland, and the effect of vegetation ---------- */
+  function composites(canvas, tag) {
+    var v, C = P.composites, STEP = 0.6, HOLD = 4.5;
+    var SHORT = { winter: 'Win', spring: 'Spr', 'pre-monsoon': 'PreM', monsoon: 'Mon', 'post-monsoon': 'PostM' };
+    var top = Math.max.apply(null, C.map(function (c) { return c.hi; })), bottom = Math.min.apply(null, C.map(function (c) { return c.lo; }));
+    var worst = Math.min.apply(null, C.map(function (c) { return c.v; }));
+    var cooler = C.filter(function (c) { return c.hi < 0; }).length, warmer = C.filter(function (c) { return c.lo > 0; }).length;
+    function colourOf(c) { return c.hi < 0 ? '#67a9cf' : c.lo > 0 ? '#ef8a62' : '#9aa8bf'; }
+    function draw(t) {
+      var ctx = v.ctx, cycle = t % (C.length * STEP + HOLD), end = cycle >= C.length * STEP;
+      var k = end ? C.length - 1 : Math.floor(cycle / STEP), grow = end ? 1 : Math.min(1, (cycle / STEP - k) * 1.8);
+      var left = 34, width = v.w - left - 8, slot = width / C.length, bar = Math.max(4, slot * 0.62);
+      var y1 = 26, h1 = (v.h - 92) * 0.66, y2 = y1 + h1 + 24, h2 = (v.h - 92) * 0.34;
+      function yd(d) { return y1 + (top - d) / (top - bottom) * h1; }
+      function yv(e) { return y2 + e / worst * h2; }
+      ctx.clearRect(0, 0, v.w, v.h);
+      ctx.font = '10px ' + MONO; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#8fa3c2';
+      ctx.fillText('built-up minus cropland, °C', left, y1 - 14);
+      ctx.fillText('NDVI effect, °C per +0.1', left, y2 - 10);
+      ctx.strokeStyle = 'rgba(143,163,194,.5)'; ctx.lineWidth = 1;
+      [yd(0), y2].forEach(function (y) { ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(left + width, y); ctx.stroke(); });
+      ctx.textAlign = 'right';
+      [Math.ceil(bottom), 0, Math.floor(top)].forEach(function (d) { ctx.fillText((d > 0 ? '+' : '') + d, left - 5, yd(d)); });
+      [0, Math.ceil(worst)].forEach(function (e) { ctx.fillText(String(e), left - 5, yv(e)); });
+      C.forEach(function (c, i) {
+        if (i > k) { return; }
+        var x = left + i * slot + slot / 2, g = i === k && !end ? grow : 1;
+        ctx.globalAlpha = end || i === k ? 1 : 0.7;
+        ctx.fillStyle = colourOf(c);
+        ctx.fillRect(x - bar / 2, Math.min(yd(0), yd(c.d * g)), bar, Math.abs(yd(c.d * g) - yd(0)));
+        ctx.strokeStyle = '#e6edf7'; ctx.lineWidth = 1;
+        if (g === 1) { ctx.beginPath(); ctx.moveTo(x, yd(c.lo)); ctx.lineTo(x, yd(c.hi)); ctx.stroke(); }
+        ctx.strokeStyle = 'rgba(53,168,83,.5)'; ctx.beginPath(); ctx.moveTo(x, y2); ctx.lineTo(x, yv(c.v * g)); ctx.stroke();
+        ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.arc(x, yv(c.v * g), Math.min(4, bar / 2), 0, 2 * Math.PI); ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.save(); ctx.translate(x, v.h - 4); ctx.rotate(-Math.PI / 2);
+        ctx.fillStyle = i === k && !end ? '#e6f7ff' : '#8fa3c2'; ctx.textAlign = 'left'; ctx.font = '9px ' + MONO;
+        ctx.fillText(SHORT[c.s] + ' ' + String(c.y).slice(2), 0, 0); ctx.restore();
+      });
+      var c = C[k];
+      setTag(tag, end ? 'cooler ' + cooler + ' · warmer ' + warmer + ' · neither ' + (C.length - cooler - warmer)
+        : c.y + ' ' + c.s + ': ' + (c.d > 0 ? '+' : '−') + Math.abs(c.d).toFixed(1) + ' °C');
+    }
+    return { canvas: canvas, resize: function () { v = fit(canvas); }, draw: draw, still: C.length * STEP + 1 };
+  }
+
   /* ---------- run ---------- */
   var scenes = [];
   var a = document.getElementById('gi-map'), b = document.getElementById('gwr-map');
+  var c = document.getElementById('years-map'), d = document.getElementById('season-chart');
   if (a) { scenes.push(hotSpots(a, document.getElementById('gi-tag'))); }
   if (b) { scenes.push(localFit(b, document.getElementById('gwr-tag'))); }
+  if (c && P) { scenes.push(yearBySpot(c, document.getElementById('years-tag'))); }
+  if (d && P) { scenes.push(composites(d, document.getElementById('season-tag'))); }
 
   scenes.forEach(function (s) {
     s.resize();

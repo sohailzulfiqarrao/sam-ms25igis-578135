@@ -7,15 +7,7 @@
    <meta name="description" content="Coursework in Spatial Analysis and Modelling, MS Remote Sensing and GIS, NUST IGIS: urban heat in Islamabad and Rawalpindi with spatial regression, GWR and hot spot analysis.">
    <meta name="color-scheme" content="dark light">
    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-   <link rel="stylesheet" href="assets/style.css?v=2">
-   <style>
-      .anim { margin-bottom: clamp(16px, 2.4vw, 28px); }
-      .anim .viz { margin: 0; display: flex; flex-direction: column; }
-      .anim .viz-stage { aspect-ratio: 11 / 10; }
-      .anim canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-      .anim figcaption { padding: 10px 16px 12px; border-top: 1px solid rgb(148 163 184 / .16); font-size: 13px; color: #8fa3c2; }
-      @media (max-width: 480px) { .anim .viz-stage { aspect-ratio: 1 / 1.3; } .anim .dots { display: none; } .anim .viz-tag { white-space: nowrap; } }
-   </style>
+   <link rel="stylesheet" href="assets/style.css?v=3">
    <script>
       (function () { try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') { document.documentElement.dataset.theme = t; }
          else if (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) { document.documentElement.dataset.theme = 'light'; } } catch (e) {} })();
@@ -41,20 +33,6 @@
          <h1>Spatial Analysis <span class="grad">&amp; Modelling</span></h1>
          <p class="lead">Spatial statistics and regression on real data. The term project and labs are here; assignments will follow.</p>
       </header>
-
-      <div class="grid grid-2 anim">
-         <figure class="viz">
-            <div class="viz-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="viz-title">hot_and_cold_spots</span><span class="viz-tag" id="gi-tag">LST · May–June 2026</span></div>
-            <div class="viz-stage"><canvas id="gi-map" role="img" aria-label="Animation: the surface temperature map of Islamabad and Rawalpindi turns into hot and cold spots"></canvas></div>
-            <figcaption>Surface temperature, then the statistically significant hot and cold spots (Getis-Ord Gi*).</figcaption>
-         </figure>
-         <figure class="viz">
-            <div class="viz-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="viz-title">local_regression</span><span class="viz-tag" id="gwr-tag">NDVI and temperature</span></div>
-            <div class="viz-stage"><canvas id="gwr-map" role="img" aria-label="Animation: a neighbourhood of 56 cells moves across the map and a local regression line between NDVI and temperature is refitted"></canvas></div>
-            <figcaption>The idea behind GWR: each neighbourhood of 56 cells gets its own line. This picture uses NDVI alone; the model in the report has five predictors.</figcaption>
-         </figure>
-      </div>
-      <noscript><p class="lead">The two animations need JavaScript.</p></noscript>
 
       <div class="grid grid-2">
          <article class="card">
@@ -109,9 +87,6 @@
       </p>
    </div>
 </footer>
-
-<script src="assets/sam-cells.js" defer></script>
-<script src="assets/sam-viz.js" defer></script>
 
 </body>
 </html>
