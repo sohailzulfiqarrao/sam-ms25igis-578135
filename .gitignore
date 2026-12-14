@@ -7,26 +7,31 @@
 !/assets/
 !/assets/*
 
-!/Term Project/
-!/Term Project/index.html
-!/Term Project/UHI_Islamabad_Rawalpindi_Term_Project_Report.pdf
-!/Term Project/UHI_Islamabad_Rawalpindi_HD_Poster.pdf
+!/term-project/
+!/term-project/index.html
+!/term-project/UHI_Islamabad_Rawalpindi_Term_Project_Report.pdf
+!/term-project/UHI_Islamabad_Rawalpindi_HD_Poster.pdf
 
-!/Term Project/GEE/
-!/Term Project/GEE/uhi_islamabad_rawalpindi.js
+!/term-project/GEE/
+!/term-project/GEE/uhi_islamabad_rawalpindi.js
 
-!/Term Project/scripts/
-!/Term Project/scripts/common.py
-!/Term Project/scripts/pipeline.py
-!/Term Project/scripts/0[1-7]_*.py
-!/Term Project/scripts/09_*.py
-!/Term Project/scripts/1[345]_*.py
-!/Term Project/scripts/1[89]_*.py
-!/Term Project/scripts/2[01]_modis_*.py
+!/term-project/scripts/
+!/term-project/scripts/common.py
+!/term-project/scripts/pipeline.py
+!/term-project/scripts/0[1-7]_*.py
+!/term-project/scripts/09_*.py
+!/term-project/scripts/1[345]_*.py
+!/term-project/scripts/1[89]_*.py
+!/term-project/scripts/2[01]_modis_*.py
 
-!/Term Project/data/
-!/Term Project/data/grid500.csv
-!/Term Project/data/grid500.gpkg
+!/term-project/data/
+!/term-project/data/grid500.csv
+!/term-project/data/grid500.gpkg
 
-!/Term Project/outputs/
-!/Term Project/outputs/**
+!/term-project/outputs/
+!/term-project/outputs/**
+
+!/Labs/
+!/Labs/index.html
+!/Labs/reports/
+!/Labs/reports/*.pdf
