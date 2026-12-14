@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Urban heat in Islamabad and Rawalpindi · Term project</title>
+   <meta name="description" content="Drivers and spatial patterns of land surface temperature in the Islamabad–Rawalpindi twin cities: results, maps, report and code.">
+   <meta name="color-scheme" content="dark light">
+   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+   <link rel="stylesheet" href="../assets/style.css">
+   <style>
+      .figure { margin: 22px 0 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; }
+      .figure img { display: block; width: 100%; height: auto; }
+      .figure figcaption { padding: 10px 14px; font-size: 13.5px; color: var(--muted); background: var(--surface); }
+      .prose { max-width: 76ch; color: var(--muted); }
+      .prose li { margin: 6px 0; }
+   </style>
+   <script>
+      (function () { try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') { document.documentElement.dataset.theme = t; }
+         else if (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) { document.documentElement.dataset.theme = 'light'; } } catch (e) {} })();
+   </script>
+</head>
+<body id="top">
+
+<header class="site-header">
+   <div class="wrap bar">
+      <a class="brand" href="../"><span class="brand-text"><strong>Spatial Analysis &amp; Modelling</strong><small>Term project</small></span></a>
+      <div class="tools">
+         <a class="btn btn-ghost" href="../">Course page</a>
+         <button class="btn btn-ghost" type="button" onclick="var r=document.documentElement,t=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}">Theme</button>
+      </div>
+   </div>
+</header>
+
+<main>
+<section class="section">
+   <div class="wrap">
+      <header class="section-head">
+         <p class="kicker">// term project · NUST IGIS · Fall 2026 · Dr. Javed Iqbal</p>
+         <h1>Urban heat in the <span class="grad">twin cities</span></h1>
+         <p class="lead">Drivers and spatial patterns of daytime land surface temperature in Islamabad and Rawalpindi, May–June 2026, checked across seasons and years.</p>
+         <p class="prose">Group project: Sohail Zulfiqar, Muhammad Amjad, Nimrah Ehsan, Sawera Khan and Fatima Zaheer.</p>
+         <div class="cta">
+            <a class="btn btn-primary" href="UHI_Islamabad_Rawalpindi_Term_Project_Report.pdf">Read the report (PDF)</a>
+            <a class="btn btn-ghost" href="UHI_Islamabad_Rawalpindi_HD_Poster.pdf">Poster</a>
+            <a class="btn btn-ghost" href="https://github.com/sohailzulfiqarrao/sam-ms25igis-578135/tree/main/Term%20Project">Code and data</a>
+         </div>
+      </header>
+
+      <dl class="metrics">
+         <div><dt>−2.59 °C</dt><dd>surface temperature per +0.1 NDVI (OLS, R² 0.82)</dd></div>
+         <div><dt>0.66 → −0.02</dt><dd>residual Moran's I, OLS to spatial error model</dd></div>
+         <div><dt>0.90</dt><dd>GWR R² on held-out 3 km blocks (random forest 0.83)</dd></div>
+      </dl>
+      <dl class="metrics">
+         <div><dt>459 / 555</dt><dd>hot-spot and cold-spot cells (Gi*, 95% or more)</dd></div>
+         <div><dt>+3.16 °C</dt><dd>built-up land compared with tree cover</dd></div>
+         <div><dt>r = 0.91</dt><dd>agreement with MODIS; Landsat 7.5 °C warmer</dd></div>
+      </dl>
+   </div>
+</section>
+
+<section class="section">
+   <div class="wrap">
+      <h2>Study area and data</h2>
+      <p class="prose">Open data read through the Microsoft Planetary Computer: Landsat 8/9 Collection 2 Level-2 (30 m), Copernicus DEM, ESA WorldCover, and MODIS Terra for an independent check. 500 m cells: 4,242 in total, 3,734 with mean slope up to 10°.</p>
+      <figure class="figure"><img src="outputs/figures/10_study_area_context.png" loading="lazy" alt="Regional setting of the study area"><figcaption>Where the study area is.</figcaption></figure>
+      <figure class="figure"><img src="outputs/figures/01_lst_map.png" loading="lazy" alt="Mean daytime land surface temperature on the 500 m grid"><figcaption>Mean daytime land surface temperature, pre-monsoon 2026.</figcaption></figure>
+
+      <h2 style="margin-top:44px">Hot and cold spots</h2>
+      <p class="prose">A persistent cool core covers central Islamabad; hot spots lie on the open eastern, western and southern edges.</p>
+      <figure class="figure"><img src="outputs/figures/12_paper_hotspots.png" loading="lazy" alt="Getis-Ord Gi* hot spots and Local Moran's I clusters"><figcaption>Getis-Ord Gi* (left) and Local Moran's I (right), corrected for false discovery rate.</figcaption></figure>
+      <figure class="figure"><img src="outputs/figures/15_persistence.png" loading="lazy" alt="Share of years each cell was a hot or cold spot"><figcaption>Persistence over ten pre-monsoon years: 442 cells cold and 136 hot in at least 75% of them.</figcaption></figure>
+
+      <h2 style="margin-top:44px">Local effects and seasons</h2>
+      <figure class="figure"><img src="outputs/figures/04b_gwr_key_effects.png" loading="lazy" alt="GWR local effects of NDVI, MNDWI and built-up fraction, and local R squared"><figcaption>Geographically weighted regression: the effects change from place to place.</figcaption></figure>
+      <figure class="figure"><img src="outputs/figures/13_seasonal.png" loading="lazy" alt="Seasonal cycle of the controls in 2024 and 2025"><figcaption>Vegetation cools in all 18 composites; the built-up minus cropland contrast changes sign with the season.</figcaption></figure>
+
+      <h2 style="margin-top:44px">How to read this</h2>
+      <ul class="prose">
+         <li>Land surface temperature is the skin temperature seen by the satellite at about 10:30, not air temperature.</li>
+         <li>The results are associations, not proof of cause.</li>
+         <li>All results come from the Python scripts. The Earth Engine script is provided but has not been run on Earth Engine.</li>
+      </ul>
+   </div>
+</section>
+</main>
+
+<footer class="site-footer">
+   <div class="wrap foot">
+      <p>Term project · Spatial Analysis &amp; Modelling · IGIS, NUST Islamabad · 2026</p>
+      <p class="foot-links"><a href="../">Course page</a><a href="https://sohailzulfiqarrao.github.io/">Main page</a></p>
+   </div>
+</footer>
+
+</body>
+</html>

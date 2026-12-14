@@ -1,0 +1,404 @@
+{
+  "n_all_cells": 4242,
+  "n_primary": 3734,
+  "ols": {
+    "n": 3734,
+    "r2": 0.8188150240427171,
+    "adj_r2": 0.8185720184419161,
+    "aic": 8659.865512802735,
+    "rmse": 0.7703201718152586,
+    "koenker_bp_p": 4.6416960088687393e-11,
+    "jarque_bera_p": 9.119451782517614e-18,
+    "moran_lst": {
+      "I": 0.7440032536028521,
+      "z": 92.19488890566365,
+      "p": 0.001
+    },
+    "moran_resid": {
+      "I": 0.6604934948822005,
+      "z": 81.48558455108217,
+      "p": 0.001
+    },
+    "max_vif": 6.196791037284056
+  },
+  "lm_tests": {
+    "lm_lag": {
+      "stat": 2354.597845043672,
+      "p": 0.0
+    },
+    "lm_error": {
+      "stat": 6668.549162781547,
+      "p": 0.0
+    },
+    "rlm_lag": {
+      "stat": 62.24986879130653,
+      "p": 3.025291049649621e-15
+    },
+    "rlm_error": {
+      "stat": 4376.2011865291815,
+      "p": 0.0
+    }
+  },
+  "spatial_models": [
+    {
+      "model": "OLS",
+      "spatial_param": NaN,
+      "loglik": -4323.932756401367,
+      "aic": 8659.865512802735,
+      "resid_moran_I": 0.6604934948822005,
+      "resid_moran_p": 0.001
+    },
+    {
+      "model": "Spatial lag (ML)",
+      "spatial_param": 0.5299978796876273,
+      "loglik": -3338.4672834153166,
+      "aic": 6690.934566830633,
+      "resid_moran_I": 0.3113909585701643,
+      "resid_moran_p": 0.001
+    },
+    {
+      "model": "Spatial error (ML)",
+      "spatial_param": 0.9175550971269895,
+      "loglik": -2402.5694622355672,
+      "aic": 4817.1389244711345,
+      "resid_moran_I": -0.01923508638247217,
+      "resid_moran_p": 0.002
+    }
+  ],
+  "cv": [
+    {
+      "model": "OLS",
+      "cv": "spatial blocks (3 km)",
+      "r2": 0.811051423555031,
+      "rmse": 0.7866508048565054,
+      "resid_moran_I": 0.6677200840613617
+    },
+    {
+      "model": "Random forest",
+      "cv": "spatial blocks (3 km)",
+      "r2": 0.8267705501010619,
+      "rmse": 0.7532186110827971,
+      "resid_moran_I": 0.5464010211657211
+    },
+    {
+      "model": "Random forest",
+      "cv": "random folds (optimistic)",
+      "r2": 0.8472000716198154,
+      "rmse": 0.7074109118696548,
+      "resid_moran_I": 0.49972022962776563
+    }
+  ],
+  "rf_importance": [
+    {
+      "variable": "NDVI",
+      "label": "NDVI (+0.1)",
+      "perm_importance_r2_drop": 1.797975482678472
+    },
+    {
+      "variable": "MNDWI",
+      "label": "MNDWI (+0.1)",
+      "perm_importance_r2_drop": 0.2055735631340363
+    },
+    {
+      "variable": "BUILT_FRAC",
+      "label": "Built-up fraction (+0.1)",
+      "perm_importance_r2_drop": 0.07645510112338674
+    },
+    {
+      "variable": "ELEV",
+      "label": "Elevation (+100 m)",
+      "perm_importance_r2_drop": 0.06417265956137563
+    },
+    {
+      "variable": "SLOPE",
+      "label": "Slope (+1 deg)",
+      "perm_importance_r2_drop": 0.020436488028829324
+    }
+  ],
+  "sensitivity": [
+    {
+      "domain": "all cells (incl. hills)",
+      "spec": "main",
+      "n": 4242,
+      "r2": 0.9069907147854228,
+      "adj_r2": 0.906880930454433,
+      "resid_moran_I": 0.6445154876629481,
+      "b_NDVI": -2.449434900135942,
+      "b_NDBI": NaN,
+      "b_BUILT_FRAC": -0.093831638585538,
+      "b_MNDWI": -2.639660466769475,
+      "b_ELEV": -0.5239462072446202,
+      "b_SLOPE": -0.050037009759466386
+    },
+    {
+      "domain": "all cells (incl. hills)",
+      "spec": "no terrain terms",
+      "n": 4242,
+      "r2": 0.8511802826320874,
+      "adj_r2": 0.8510749359704302,
+      "resid_moran_I": 0.6857488442107375,
+      "b_NDVI": -2.836860823503518,
+      "b_NDBI": NaN,
+      "b_BUILT_FRAC": -0.11902686049187579,
+      "b_MNDWI": -2.455959287332155,
+      "b_ELEV": NaN,
+      "b_SLOPE": NaN
+    },
+    {
+      "domain": "all cells (incl. hills)",
+      "spec": "no MNDWI",
+      "n": 4242,
+      "r2": 0.872176458494562,
+      "adj_r2": 0.8720557848655741,
+      "resid_moran_I": 0.5599689482295004,
+      "b_NDVI": -1.7977887820427074,
+      "b_NDBI": NaN,
+      "b_BUILT_FRAC": -0.2565492897727412,
+      "b_MNDWI": NaN,
+      "b_ELEV": -0.295244966999642,
+      "b_SLOPE": -0.09330054273434361
+    },
+    {
+      "domain": "all cells (incl. hills)",
+      "spec": "built-up only (+terrain)",
+      "n": 4242,
+      "r2": 0.5380314832093699,
+      "adj_r2": 0.5377044644386355,
+      "resid_moran_I": 0.7166843246137952,
+      "b_NDVI": NaN,
+      "b_NDBI": NaN,
+      "b_BUILT_FRAC": -0.030389800930326456,
+      "b_MNDWI": NaN,
+      "b_ELEV": -0.9295261805516469,
+      "b_SLOPE": -0.19208082267143595
+    },
+    {
+      "domain": "all cells (incl. hills)",
+      "spec": "NDBI instead of NDVI",
+      "n": 4242,
+      "r2": 0.8793516525425802,
+      "adj_r2": 0.8792092442004444,
+      "resid_moran_I": 0.6215129858107602,
+      "b_NDVI": NaN,
+      "b_NDBI": 2.9471396216873273,
+      "b_BUILT_FRAC": -0.216073549417957,
+      "b_MNDWI": 0.42371992031620737,
+      "b_ELEV": -0.545141927832321,
+      "b_SLOPE": -0.07521558280624346
+    },
+    {
+      "domain": "primary: slope <= 10 deg",
+      "spec": "main",
+      "n": 3734,
+      "r2": 0.8188150240427171,
+      "adj_r2": 0.8185720184419161,
+      "resid_moran_I": 0.6604934948822005,
+      "b_NDVI": -2.5940728807981355,
+      "b_NDBI": NaN,
+      "b_BUILT_FRAC": -0.0854777332398591,
+      "b_MNDWI": -2.941465146724476,
+      "b_ELEV": -0.5208379895242673,
+      "b_SLOPE": -0.05618309533160197
+    },
+    {
+      "domain": "primary: slope <= 10 deg",
+      "spec": "no terrain terms",
+      "n": 3734,
+      "r2": 0.7981533666667863,
+      "adj_r2": 0.7979910235300571,
+      "resid_moran_I": 0.6776650221260084,
+      "b_NDVI": -2.6427524113514553,
+      "b_NDBI": NaN,
+      "b_BUILT_FRAC": -0.09833641805198252,
+      "b_MNDWI": -2.7923074859891854,
+      "b_ELEV": NaN,
+      "b_SLOPE": NaN
+    },
+    {
+      "domain": "primary: slope <= 10 deg",
+      "spec": "no MNDWI",
+      "n": 3734,
+      "r2": 0.7457038002472869,
+      "adj_r2": 0.7454310234173027,
+      "resid_moran_I": 0.5710173771873355,
+      "b_NDVI": -1.811865515939012,
+      "b_NDBI": NaN,
+      "b_BUILT_FRAC": -0.2623663011226219,
+      "b_MNDWI": NaN,
+      "b_ELEV": -0.2637708788027666,
+      "b_SLOPE": -0.13805219494048906
+    },
+    {
+      "domain": "primary: slope <= 10 deg",
+      "spec": "built-up only (+terrain)",
+      "n": 3734,
+      "r2": 0.12137062231454687,
+      "adj_r2": 0.12066394989281592,
+      "resid_moran_I": 0.7199376829312034,
+      "b_NDVI": NaN,
+      "b_NDBI": NaN,
+      "b_BUILT_FRAC": -0.03751981506825957,
+      "b_MNDWI": NaN,
+      "b_ELEV": -1.0871433255323126,
+      "b_SLOPE": -0.18935672788958607
+    },
+    {
+      "domain": "primary: slope <= 10 deg",
+      "spec": "NDBI instead of NDVI",
+      "n": 3734,
+      "r2": 0.7671174556048965,
+      "adj_r2": 0.7668051131365554,
+      "resid_moran_I": 0.6379853390351332,
+      "b_NDVI": NaN,
+      "b_NDBI": 3.1557087475538848,
+      "b_BUILT_FRAC": -0.2058757195477148,
+      "b_MNDWI": 0.18158756263939074,
+      "b_ELEV": -0.5964432089480307,
+      "b_SLOPE": -0.06253936773589808
+    },
+    {
+      "domain": "strict: slope <= 5 deg",
+      "spec": "main",
+      "n": 3135,
+      "r2": 0.8160784335725358,
+      "adj_r2": 0.815784535256097,
+      "resid_moran_I": 0.6545433046699954,
+      "b_NDVI": -2.627699243393103,
+      "b_NDBI": NaN,
+      "b_BUILT_FRAC": -0.08492253341476307,
+      "b_MNDWI": -3.057376794891649,
+      "b_ELEV": -0.6152175417129951,
+      "b_SLOPE": -0.05033755019353138
+    },
+    {
+      "domain": "strict: slope <= 5 deg",
+      "spec": "no terrain terms",
+      "n": 3135,
+      "r2": 0.7941555431424234,
+      "adj_r2": 0.793958311149267,
+      "resid_moran_I": 0.6767056449137661,
+      "b_NDVI": -2.6180104388282976,
+      "b_NDBI": NaN,
+      "b_BUILT_FRAC": -0.1114507578251695,
+      "b_MNDWI": -2.7566466186671814,
+      "b_ELEV": NaN,
+      "b_SLOPE": NaN
+    },
+    {
+      "domain": "strict: slope <= 5 deg",
+      "spec": "no MNDWI",
+      "n": 3135,
+      "r2": 0.7488706546702374,
+      "adj_r2": 0.7485497225995283,
+      "resid_moran_I": 0.5778173715180783,
+      "b_NDVI": -1.866040257378185,
+      "b_NDBI": NaN,
+      "b_BUILT_FRAC": -0.27546011454130326,
+      "b_MNDWI": NaN,
+      "b_ELEV": -0.3299408618464843,
+      "b_SLOPE": -0.20055751575893252
+    },
+    {
+      "domain": "strict: slope <= 5 deg",
+      "spec": "built-up only (+terrain)",
+      "n": 3135,
+      "r2": 0.08107605277994623,
+      "adj_r2": 0.08019557630544605,
+      "resid_moran_I": 0.741391239722923,
+      "b_NDVI": NaN,
+      "b_NDBI": NaN,
+      "b_BUILT_FRAC": -0.041598840376700995,
+      "b_MNDWI": NaN,
+      "b_ELEV": -1.011095283438104,
+      "b_SLOPE": -0.21093549935958908
+    },
+    {
+      "domain": "strict: slope <= 5 deg",
+      "spec": "NDBI instead of NDVI",
+      "n": 3135,
+      "r2": 0.776794827544999,
+      "adj_r2": 0.7764381558088932,
+      "resid_moran_I": 0.6404335516977453,
+      "b_NDVI": NaN,
+      "b_NDBI": 3.1865766682178363,
+      "b_BUILT_FRAC": -0.20814541294400357,
+      "b_MNDWI": 0.11792738638525002,
+      "b_ELEV": -0.6537629876577051,
+      "b_SLOPE": -0.05780078332409749
+    }
+  ],
+  "lst_by_land_cover": [
+    {
+      "land_cover": "Built-up",
+      "n_cells": 1088,
+      "lst_mean": 41.43286787031352,
+      "lst_sd": 1.2284964112857388,
+      "ndvi_mean": 0.26333952253226944,
+      "elev_mean": 521.7491739187525
+    },
+    {
+      "land_cover": "Bare / sparse",
+      "n_cells": 90,
+      "lst_mean": 42.58455290731344,
+      "lst_sd": 0.9657110765661139,
+      "ndvi_mean": 0.2451173634119877,
+      "elev_mean": 493.9739600201884
+    },
+    {
+      "land_cover": "Cropland",
+      "n_cells": 902,
+      "lst_mean": 42.47070832904055,
+      "lst_sd": 1.5272847115048993,
+      "ndvi_mean": 0.3221927767065214,
+      "elev_mean": 526.2307893532742
+    },
+    {
+      "land_cover": "Trees",
+      "n_cells": 294,
+      "lst_mean": 38.27379781965965,
+      "lst_sd": 2.2811012898055796,
+      "ndvi_mean": 0.4970327607240867,
+      "elev_mean": 546.5007870240418
+    },
+    {
+      "land_cover": "Grass / shrub",
+      "n_cells": 287,
+      "lst_mean": 41.936602557079624,
+      "lst_sd": 1.2475824366725825,
+      "ndvi_mean": 0.32714332409820346,
+      "elev_mean": 502.35731124092194
+    }
+  ],
+  "lst_contrasts": [
+    {
+      "contrast": "Built-up - Cropland",
+      "diff_deg_c": -1.0378404587270254,
+      "ci_low": -1.4409138855472123,
+      "ci_high": -0.654667352256478
+    },
+    {
+      "contrast": "Built-up - Bare / sparse",
+      "diff_deg_c": -1.1516850369999148,
+      "ci_low": -1.5657462069441708,
+      "ci_high": -0.7768575025110546
+    },
+    {
+      "contrast": "Built-up - Trees",
+      "diff_deg_c": 3.159070050653874,
+      "ci_low": 2.508112510484357,
+      "ci_high": 3.7932378557453674
+    },
+    {
+      "contrast": "Built-up - Grass / shrub",
+      "diff_deg_c": -0.5037346867661014,
+      "ci_low": -0.8505209727138336,
+      "ci_high": -0.16498388032858818
+    },
+    {
+      "contrast": "Built-up - open dry land (crop+bare+grass)",
+      "diff_deg_c": -0.9260012527002601,
+      "ci_low": -1.2770036672977017,
+      "ci_high": -0.592197129282513
+    }
+  ]
+}

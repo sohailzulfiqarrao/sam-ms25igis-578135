@@ -1,0 +1,275 @@
+{
+  "pooled": {
+    "n_cells": 13669,
+    "n_dates": 16,
+    "bias_st_minus_modis": 7.51157933852326,
+    "bias_bt_minus_modis": 0.31741730904299165,
+    "st_minus_bt": 7.194162029480269,
+    "emissivity_swap_effect": 0.6872055150082881,
+    "st_alt_minus_modis": 6.824373823514973,
+    "recompute_minus_product": 0.14308624700641215,
+    "eps_landsat": 0.9707968253951663,
+    "emis31_modis": 0.9828086229344815,
+    "emis32_modis": 0.9859797069444551,
+    "atran": 0.7513315217660917,
+    "st_uncertainty_k": 2.182004280895666
+  },
+  "eight_day": {
+    "n_cells": 12020,
+    "n_dates": 16,
+    "mod21_minus_mod11": 2.0443344425956744,
+    "landsat_minus_mod11a2": 6.860326314971442,
+    "landsat_minus_mod21a2": 4.815991872375768,
+    "landsat_minus_mod11a1": 7.4885409572343375,
+    "bt_minus_mod11a2": -0.17005622955448588,
+    "bt_minus_mod21a2": -2.2143906721501603,
+    "r_landsat_mod21a2": 0.8931339608429258,
+    "r_landsat_mod11a2": 0.8954423524716666
+  },
+  "eight_day_by_date": {
+    "2024-12-25": {
+      "mod21_minus_mod11": 0.86,
+      "landsat_minus_mod21a2": 1.0,
+      "landsat_minus_mod11a2": 1.86
+    },
+    "2025-02-19": {
+      "mod21_minus_mod11": 1.11,
+      "landsat_minus_mod21a2": 4.73,
+      "landsat_minus_mod11a2": 5.84
+    },
+    "2025-03-31": {
+      "mod21_minus_mod11": 1.83,
+      "landsat_minus_mod21a2": 0.27,
+      "landsat_minus_mod11a2": 2.1
+    },
+    "2025-04-24": {
+      "mod21_minus_mod11": 1.11,
+      "landsat_minus_mod21a2": 2.99,
+      "landsat_minus_mod11a2": 4.11
+    },
+    "2025-05-10": {
+      "mod21_minus_mod11": 1.88,
+      "landsat_minus_mod21a2": 4.36,
+      "landsat_minus_mod11a2": 6.23
+    },
+    "2025-05-18": {
+      "mod21_minus_mod11": 2.08,
+      "landsat_minus_mod21a2": 4.66,
+      "landsat_minus_mod11a2": 6.74
+    },
+    "2025-05-26": {
+      "mod21_minus_mod11": 2.2,
+      "landsat_minus_mod21a2": 8.09,
+      "landsat_minus_mod11a2": 10.29
+    },
+    "2025-06-03": {
+      "mod21_minus_mod11": 2.7,
+      "landsat_minus_mod21a2": 2.21,
+      "landsat_minus_mod11a2": 4.91
+    },
+    "2025-06-11": {
+      "mod21_minus_mod11": 2.41,
+      "landsat_minus_mod21a2": 6.83,
+      "landsat_minus_mod11a2": 9.24
+    },
+    "2025-06-19": {
+      "mod21_minus_mod11": 6.02,
+      "landsat_minus_mod21a2": 2.03,
+      "landsat_minus_mod11a2": 8.06
+    },
+    "2026-05-05": {
+      "mod21_minus_mod11": 1.15,
+      "landsat_minus_mod21a2": 8.16,
+      "landsat_minus_mod11a2": 9.31
+    },
+    "2026-05-13": {
+      "mod21_minus_mod11": 2.06,
+      "landsat_minus_mod21a2": 4.45,
+      "landsat_minus_mod11a2": 6.51
+    },
+    "2026-05-29": {
+      "mod21_minus_mod11": 1.3,
+      "landsat_minus_mod21a2": 7.06,
+      "landsat_minus_mod11a2": 8.36
+    },
+    "2026-06-06": {
+      "mod21_minus_mod11": 2.0,
+      "landsat_minus_mod21a2": 4.92,
+      "landsat_minus_mod11a2": 6.91
+    },
+    "2026-06-14": {
+      "mod21_minus_mod11": 3.69,
+      "landsat_minus_mod21a2": 6.59,
+      "landsat_minus_mod11a2": 10.27
+    },
+    "2026-06-30": {
+      "mod21_minus_mod11": 5.57,
+      "landsat_minus_mod21a2": 1.48,
+      "landsat_minus_mod11a2": 7.05
+    }
+  },
+  "timing": {
+    "per_date_r": 0.2558101451372246,
+    "per_date_slope_c_per_h": 1.2016785445248734,
+    "per_date_intercept": 6.358952313365697,
+    "landsat_time_mean": 10.560625,
+    "view_time_mean": 9.725797746631574,
+    "dt_mean_h": 0.834827253368425,
+    "dt_min": -0.029999999999997584,
+    "dt_max": 1.8907053941908725,
+    "n_dates_within_20min": 4,
+    "bias_on_dates_within_20min": [
+      {
+        "date": "2024-12-25",
+        "dt": -0.03,
+        "bias": 1.63,
+        "season": "winter"
+      },
+      {
+        "date": "2025-03-31",
+        "dt": 0.26,
+        "bias": 5.67,
+        "season": "spring"
+      },
+      {
+        "date": "2025-05-10",
+        "dt": 0.16,
+        "bias": 9.37,
+        "season": "pre-monsoon"
+      },
+      {
+        "date": "2025-06-19",
+        "dt": 0.06,
+        "bias": 12.37,
+        "season": "pre-monsoon"
+      }
+    ],
+    "mean_bias_dates_within_20min": 7.258183388112029,
+    "within_date_cell_slope": {
+      "slope": 0.9866010197077691,
+      "ci_low": -6.535830826082733,
+      "ci_high": 7.781820063915711,
+      "r_within": 0.009930209899077766,
+      "n": 13669
+    }
+  },
+  "within_date": {
+    "abs_angle": {
+      "slope": 0.07018303192192743,
+      "ci_low": -0.13716808672004277,
+      "ci_high": 0.3147327664996037,
+      "r_within": 0.02687129109137661,
+      "n": 13669
+    },
+    "ndvi": {
+      "slope": -10.709741071657733,
+      "ci_low": -12.419749039491197,
+      "ci_high": -9.088943871018172,
+      "r_within": -0.6724352563581257,
+      "n": 13669
+    },
+    "bare_frac": {
+      "slope": 4.353356977077076,
+      "ci_low": 3.7578500345253274,
+      "ci_high": 4.894728357441277,
+      "r_within": 0.26721631853271127,
+      "n": 13669
+    },
+    "built_frac": {
+      "slope": 1.0711593399836277,
+      "ci_low": 0.4061519411027841,
+      "ci_high": 1.8462171693947016,
+      "r_within": 0.14173971494253984,
+      "n": 13669
+    },
+    "crop_frac": {
+      "slope": 2.7936752815901853,
+      "ci_low": 2.034920321938621,
+      "ci_high": 3.5068866466641198,
+      "r_within": 0.387317497028512,
+      "n": 13669
+    },
+    "tree_frac": {
+      "slope": -3.836103478325945,
+      "ci_low": -4.514437821666021,
+      "ci_high": -3.2155744701581606,
+      "r_within": -0.6371850609632714,
+      "n": 13669
+    },
+    "elev": {
+      "slope": -0.006182953431950939,
+      "ci_low": -0.007550976220183008,
+      "ci_high": -0.005030511983843971,
+      "r_within": -0.5167604931092398,
+      "n": 13669
+    },
+    "st": {
+      "slope": 0.5049468749295798,
+      "ci_low": 0.4397471860801862,
+      "ci_high": 0.5786590119142757,
+      "r_within": 0.8439740066209928,
+      "n": 13669
+    },
+    "atran": {
+      "slope": -61.87345857568067,
+      "ci_low": -84.33083965286013,
+      "ci_high": -46.98774521014705,
+      "r_within": -0.4695356463680974,
+      "n": 13669
+    },
+    "stqa": {
+      "slope": -0.5728471171253279,
+      "ci_low": -1.7547524572572433,
+      "ci_high": 0.010960147444615737,
+      "r_within": -0.11276466351271704,
+      "n": 13669
+    }
+  },
+  "by_season": {
+    "pre-monsoon": {
+      "n_dates": 12,
+      "bias": 8.49,
+      "st_minus_bt": 8.22,
+      "bt_minus_modis": 0.27,
+      "atran": 0.71,
+      "dt": 0.98
+    },
+    "spring": {
+      "n_dates": 2,
+      "bias": 5.39,
+      "st_minus_bt": 4.14,
+      "bt_minus_modis": 1.24,
+      "atran": 0.9,
+      "dt": 0.56
+    },
+    "winter": {
+      "n_dates": 2,
+      "bias": 2.58,
+      "st_minus_bt": 2.6,
+      "bt_minus_modis": -0.01,
+      "atran": 0.92,
+      "dt": 0.27
+    }
+  },
+  "atmosphere": {
+    "r_bias_vs_opacity": 0.6523509509781864,
+    "r_correction_vs_opacity": 0.947589181645492,
+    "r_bias_vs_correction": 0.7616026072688772,
+    "r_bias_vs_bt_minus_modis": 0.32889693908007295,
+    "atran_range": [
+      0.5539442122331685,
+      0.9492716013763843
+    ],
+    "st_minus_bt_range": [
+      1.6776035885962495,
+      11.67324698114822
+    ]
+  },
+  "budget": {
+    "total": 7.51157933852326,
+    "emissivity_swap": 0.6872055150082881,
+    "remaining_after_emissivity": 6.824373823514973,
+    "landsat_atmospheric_and_emissivity_correction": 7.194162029480269,
+    "landsat_bt_minus_modis": 0.31741730904299165
+  }
+}

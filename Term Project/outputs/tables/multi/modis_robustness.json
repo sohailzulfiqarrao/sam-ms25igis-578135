@@ -1,0 +1,18 @@
+{
+  "n_dates_compared": 15,
+  "n_same_sign": 10,
+  "contrast_corr_across_dates": 0.743170181419034,
+  "contrast_mean_landsat": -1.2439644374381784,
+  "contrast_mean_modis": -0.5792588707353195,
+  "contrast_mean_landsat_bt": -0.8212192564379843,
+  "slope_lst_on_ndvi_landsat": -20.62045465332225,
+  "slope_lst_on_ndvi_modis": -9.910713581664515,
+  "slope_ratio_landsat_over_modis": 2.080622599312271,
+  "slope_ratio_ci": [
+    1.8113212940923766,
+    2.5349292512440043
+  ],
+  "spatial_sd_within_date_landsat": 2.842129709723804,
+  "spatial_sd_within_date_modis": 1.5970329583919205,
+  "spatial_sd_within_date_bt": 1.9542567239500752
+}

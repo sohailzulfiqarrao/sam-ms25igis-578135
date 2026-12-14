@@ -1,0 +1,2 @@
+model,cv,r2,rmse,resid_moran_I
+GWR,spatial blocks (3 km),0.8971994216434299,0.5802403924905231,0.31390231734260576
